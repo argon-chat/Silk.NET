@@ -11,7 +11,7 @@ namespace Silk.NET.WebGPU
 {
     [Flags]
     [NativeName("Name", "WGPUColorWriteMask")]
-    public enum ColorWriteMask : int
+    public enum ColorWriteMask : long
     {
         [NativeName("Name", "WGPUColorWriteMask_None")]
         None = 0x0,
@@ -25,7 +25,5 @@ namespace Silk.NET.WebGPU
         Alpha = 0x8,
         [NativeName("Name", "WGPUColorWriteMask_All")]
         All = 0xF,
-        [NativeName("Name", "WGPUColorWriteMask_Force32")]
-        Force32 = 0x7FFFFFFF,
     }
 }

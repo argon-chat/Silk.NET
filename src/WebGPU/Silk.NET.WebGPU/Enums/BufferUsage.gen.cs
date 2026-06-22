@@ -11,7 +11,7 @@ namespace Silk.NET.WebGPU
 {
     [Flags]
     [NativeName("Name", "WGPUBufferUsage")]
-    public enum BufferUsage : int
+    public enum BufferUsage : long
     {
         [NativeName("Name", "WGPUBufferUsage_None")]
         None = 0x0,
@@ -35,7 +35,5 @@ namespace Silk.NET.WebGPU
         Indirect = 0x100,
         [NativeName("Name", "WGPUBufferUsage_QueryResolve")]
         QueryResolve = 0x200,
-        [NativeName("Name", "WGPUBufferUsage_Force32")]
-        Force32 = 0x7FFFFFFF,
     }
 }

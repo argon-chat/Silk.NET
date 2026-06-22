@@ -22,8 +22,7 @@ namespace Silk.NET.WebGPU.Extensions.WGPU
         public PipelineLayoutExtras
         (
             ChainedStruct? chain = null,
-            nuint? pushConstantRangeCount = null,
-            PushConstantRange* pushConstantRanges = null
+            uint? immediateDataSize = null
         ) : this()
         {
             if (chain is not null)
@@ -31,14 +30,9 @@ namespace Silk.NET.WebGPU.Extensions.WGPU
                 Chain = chain.Value;
             }
 
-            if (pushConstantRangeCount is not null)
+            if (immediateDataSize is not null)
             {
-                PushConstantRangeCount = pushConstantRangeCount.Value;
-            }
-
-            if (pushConstantRanges is not null)
-            {
-                PushConstantRanges = pushConstantRanges;
+                ImmediateDataSize = immediateDataSize.Value;
             }
         }
 
@@ -48,14 +42,9 @@ namespace Silk.NET.WebGPU.Extensions.WGPU
         [NativeName("Name", "chain")]
         public ChainedStruct Chain;
 
-        [NativeName("Type", "size_t")]
-        [NativeName("Type.Name", "size_t")]
-        [NativeName("Name", "pushConstantRangeCount")]
-        public nuint PushConstantRangeCount;
-
-        [NativeName("Type", "const WGPUPushConstantRange *")]
-        [NativeName("Type.Name", "const WGPUPushConstantRange *")]
-        [NativeName("Name", "pushConstantRanges")]
-        public PushConstantRange* PushConstantRanges;
+        [NativeName("Type", "uint32_t")]
+        [NativeName("Type.Name", "uint32_t")]
+        [NativeName("Name", "immediateDataSize")]
+        public uint ImmediateDataSize;
     }
 }

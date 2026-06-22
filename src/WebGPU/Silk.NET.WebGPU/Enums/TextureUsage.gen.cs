@@ -11,7 +11,7 @@ namespace Silk.NET.WebGPU
 {
     [Flags]
     [NativeName("Name", "WGPUTextureUsage")]
-    public enum TextureUsage : int
+    public enum TextureUsage : long
     {
         [NativeName("Name", "WGPUTextureUsage_None")]
         None = 0x0,
@@ -25,7 +25,7 @@ namespace Silk.NET.WebGPU
         StorageBinding = 0x8,
         [NativeName("Name", "WGPUTextureUsage_RenderAttachment")]
         RenderAttachment = 0x10,
-        [NativeName("Name", "WGPUTextureUsage_Force32")]
-        Force32 = 0x7FFFFFFF,
+        [NativeName("Name", "WGPUTextureUsage_TransientAttachment")]
+        TransientAttachment = 0x20,
     }
 }

@@ -25,31 +25,17 @@ public static class WebGPUSurface
     {
         var descriptor = new SurfaceDescriptor();
 
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Create("BROWSER")))
+        if (view.Native.X11 != null)
         {
-            var htmlDescriptor = new SurfaceDescriptorFromCanvasHTMLSelector
+            var xlibDescriptor = new SurfaceSourceXlibWindow
             {
                 Chain = new ChainedStruct
                 {
                     Next  = null,
-                    SType = SType.SurfaceDescriptorFromCanvasHtmlSelector
-                },
-                Selector = (byte*) SilkMarshal.StringToPtr("canvas")
-            };
-
-            descriptor.NextInChain = (ChainedStruct*) (&htmlDescriptor); 
-        }
-        else if (view.Native.X11 != null)
-        {
-            var xlibDescriptor = new SurfaceDescriptorFromXlibWindow
-            {
-                Chain = new ChainedStruct
-                {
-                    Next  = null,
-                    SType = SType.SurfaceDescriptorFromXlibWindow
+                    SType = SType.SurfaceSourceXlibWindow
                 },
                 Display = (void*) view.Native.X11.Value.Display,
-                Window  = (uint) view.Native.X11.Value.Window
+                Window  = (ulong) view.Native.X11.Value.Window
             };
 
             descriptor.NextInChain = (ChainedStruct*) (&xlibDescriptor);
@@ -65,12 +51,12 @@ public static class WebGPUSurface
             contentView.wantsLayer = true;
             contentView.layer = metalLayer.NativePtr;
 
-            var cocoaDescriptor = new SurfaceDescriptorFromMetalLayer
+            var cocoaDescriptor = new SurfaceSourceMetalLayer
             {
                 Chain = new ChainedStruct
                 {
                     Next  = null,
-                    SType = SType.SurfaceDescriptorFromMetalLayer
+                    SType = SType.SurfaceSourceMetalLayer
                 },
                 Layer = (void*) metalLayer.NativePtr
             };
@@ -79,12 +65,12 @@ public static class WebGPUSurface
         }
         else if (view.Native.Wayland != null)
         {
-            var waylandDescriptor = new SurfaceDescriptorFromWaylandSurface
+            var waylandDescriptor = new SurfaceSourceWaylandSurface
             {
                 Chain = new ChainedStruct
                 {
                     Next  = null,
-                    SType = SType.SurfaceDescriptorFromWaylandSurface
+                    SType = SType.SurfaceSourceWaylandSurface
                 },
                 Display = (void*) view.Native.Wayland.Value.Display,
                 Surface = (void*) view.Native.Wayland.Value.Surface
@@ -94,12 +80,12 @@ public static class WebGPUSurface
         }
         else if (view.Native.Win32 != null)
         {
-            var win32Descriptor = new SurfaceDescriptorFromWindowsHWND
+            var win32Descriptor = new SurfaceSourceWindowsHWND
             {
                 Chain = new ChainedStruct
                 {
                     Next  = null,
-                    SType = SType.SurfaceDescriptorFromWindowsHwnd
+                    SType = SType.SurfaceSourceWindowsHwnd
                 },
                 Hwnd      = (void*) view.Native.Win32.Value.Hwnd,
                 Hinstance = (void*) view.Native.Win32.Value.HInstance
@@ -109,12 +95,12 @@ public static class WebGPUSurface
         }
         else if (view.Native.Android != null)
         {
-            var androidDescriptor = new SurfaceDescriptorFromAndroidNativeWindow
+            var androidDescriptor = new SurfaceSourceAndroidNativeWindow
             {
                 Chain = new ChainedStruct
                 {
                     Next  = null,
-                    SType = SType.SurfaceDescriptorFromAndroidNativeWindow
+                    SType = SType.SurfaceSourceAndroidNativeWindow
                 },
                 Window = (void*) view.Native.Android.Value.Window
             };
@@ -128,13 +114,6 @@ public static class WebGPUSurface
 
         var surface = wgpu.InstanceCreateSurface(instance, descriptor);
 
-        if (descriptor.NextInChain->SType == SType.SurfaceDescriptorFromCanvasHtmlSelector)
-        {
-            var htmlDescriptor = (SurfaceDescriptorFromCanvasHTMLSelector*) descriptor.NextInChain;
-            
-            SilkMarshal.Free((IntPtr) htmlDescriptor->Selector);
-        }
-        
         return surface;
     }
 }

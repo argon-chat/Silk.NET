@@ -10,7 +10,7 @@ using Silk.NET.Core.Attributes;
 namespace Silk.NET.WebGPU
 {
     [NativeName("Name", "WGPUMapMode")]
-    public enum MapMode : int
+    public enum MapMode : long
     {
         [NativeName("Name", "WGPUMapMode_None")]
         None = 0x0,
@@ -18,7 +18,5 @@ namespace Silk.NET.WebGPU
         Read = 0x1,
         [NativeName("Name", "WGPUMapMode_Write")]
         Write = 0x2,
-        [NativeName("Name", "WGPUMapMode_Force32")]
-        Force32 = 0x7FFFFFFF,
     }
 }

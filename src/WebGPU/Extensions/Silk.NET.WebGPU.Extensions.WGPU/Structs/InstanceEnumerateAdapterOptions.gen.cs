@@ -42,8 +42,8 @@ namespace Silk.NET.WebGPU.Extensions.WGPU
         [NativeName("Name", "nextInChain")]
         public ChainedStruct* NextInChain;
 
-        [NativeName("Type", "WGPUInstanceBackendFlags")]
-        [NativeName("Type.Name", "WGPUInstanceBackendFlags")]
+        [NativeName("Type", "WGPUInstanceBackend")]
+        [NativeName("Type.Name", "WGPUInstanceBackend")]
         [NativeName("Name", "backends")]
         public Silk.NET.WebGPU.Extensions.WGPU.InstanceBackend Backends;
     }

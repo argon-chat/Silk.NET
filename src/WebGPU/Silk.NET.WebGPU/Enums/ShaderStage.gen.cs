@@ -11,7 +11,7 @@ namespace Silk.NET.WebGPU
 {
     [Flags]
     [NativeName("Name", "WGPUShaderStage")]
-    public enum ShaderStage : int
+    public enum ShaderStage : long
     {
         [NativeName("Name", "WGPUShaderStage_None")]
         None = 0x0,
@@ -21,7 +21,5 @@ namespace Silk.NET.WebGPU
         Fragment = 0x2,
         [NativeName("Name", "WGPUShaderStage_Compute")]
         Compute = 0x4,
-        [NativeName("Name", "WGPUShaderStage_Force32")]
-        Force32 = 0x7FFFFFFF,
     }
 }

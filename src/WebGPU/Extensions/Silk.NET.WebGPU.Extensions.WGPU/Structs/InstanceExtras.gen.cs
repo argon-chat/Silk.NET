@@ -23,11 +23,16 @@ namespace Silk.NET.WebGPU.Extensions.WGPU
         (
             ChainedStruct? chain = null,
             Silk.NET.WebGPU.Extensions.WGPU.InstanceBackend? backends = null,
-            uint? flags = null,
+            Silk.NET.WebGPU.Extensions.WGPU.InstanceFlag? flags = null,
             Dx12Compiler? dx12ShaderCompiler = null,
             Gles3MinorVersion? gles3MinorVersion = null,
-            byte* dxilPath = null,
-            byte* dxcPath = null
+            GLFenceBehaviour? glFenceBehaviour = null,
+            StringView? dxcPath = null,
+            DxcMaxShaderModel? dxcMaxShaderModel = null,
+            Dx12SwapchainKind? dx12PresentationSystem = null,
+            byte* budgetForDeviceCreation = null,
+            byte* budgetForDeviceLoss = null,
+            NativeDisplayHandle? displayHandle = null
         ) : this()
         {
             if (chain is not null)
@@ -55,14 +60,39 @@ namespace Silk.NET.WebGPU.Extensions.WGPU
                 Gles3MinorVersion = gles3MinorVersion.Value;
             }
 
-            if (dxilPath is not null)
+            if (glFenceBehaviour is not null)
             {
-                DxilPath = dxilPath;
+                GlFenceBehaviour = glFenceBehaviour.Value;
             }
 
             if (dxcPath is not null)
             {
-                DxcPath = dxcPath;
+                DxcPath = dxcPath.Value;
+            }
+
+            if (dxcMaxShaderModel is not null)
+            {
+                DxcMaxShaderModel = dxcMaxShaderModel.Value;
+            }
+
+            if (dx12PresentationSystem is not null)
+            {
+                Dx12PresentationSystem = dx12PresentationSystem.Value;
+            }
+
+            if (budgetForDeviceCreation is not null)
+            {
+                BudgetForDeviceCreation = budgetForDeviceCreation;
+            }
+
+            if (budgetForDeviceLoss is not null)
+            {
+                BudgetForDeviceLoss = budgetForDeviceLoss;
+            }
+
+            if (displayHandle is not null)
+            {
+                DisplayHandle = displayHandle.Value;
             }
         }
 
@@ -72,15 +102,15 @@ namespace Silk.NET.WebGPU.Extensions.WGPU
         [NativeName("Name", "chain")]
         public ChainedStruct Chain;
 
-        [NativeName("Type", "WGPUInstanceBackendFlags")]
-        [NativeName("Type.Name", "WGPUInstanceBackendFlags")]
+        [NativeName("Type", "WGPUInstanceBackend")]
+        [NativeName("Type.Name", "WGPUInstanceBackend")]
         [NativeName("Name", "backends")]
         public Silk.NET.WebGPU.Extensions.WGPU.InstanceBackend Backends;
 
-        [NativeName("Type", "WGPUInstanceFlags")]
-        [NativeName("Type.Name", "WGPUInstanceFlags")]
+        [NativeName("Type", "WGPUInstanceFlag")]
+        [NativeName("Type.Name", "WGPUInstanceFlag")]
         [NativeName("Name", "flags")]
-        public uint Flags;
+        public Silk.NET.WebGPU.Extensions.WGPU.InstanceFlag Flags;
 
         [NativeName("Type", "WGPUDx12Compiler")]
         [NativeName("Type.Name", "WGPUDx12Compiler")]
@@ -92,14 +122,39 @@ namespace Silk.NET.WebGPU.Extensions.WGPU
         [NativeName("Name", "gles3MinorVersion")]
         public Gles3MinorVersion Gles3MinorVersion;
 
-        [NativeName("Type", "const char *")]
-        [NativeName("Type.Name", "const char *")]
-        [NativeName("Name", "dxilPath")]
-        public byte* DxilPath;
+        [NativeName("Type", "WGPUGLFenceBehaviour")]
+        [NativeName("Type.Name", "WGPUGLFenceBehaviour")]
+        [NativeName("Name", "glFenceBehaviour")]
+        public GLFenceBehaviour GlFenceBehaviour;
 
-        [NativeName("Type", "const char *")]
-        [NativeName("Type.Name", "const char *")]
+        [NativeName("Type", "WGPUStringView")]
+        [NativeName("Type.Name", "WGPUStringView")]
         [NativeName("Name", "dxcPath")]
-        public byte* DxcPath;
+        public StringView DxcPath;
+
+        [NativeName("Type", "WGPUDxcMaxShaderModel")]
+        [NativeName("Type.Name", "WGPUDxcMaxShaderModel")]
+        [NativeName("Name", "dxcMaxShaderModel")]
+        public DxcMaxShaderModel DxcMaxShaderModel;
+
+        [NativeName("Type", "WGPUDx12SwapchainKind")]
+        [NativeName("Type.Name", "WGPUDx12SwapchainKind")]
+        [NativeName("Name", "dx12PresentationSystem")]
+        public Dx12SwapchainKind Dx12PresentationSystem;
+
+        [NativeName("Type", "const uint8_t *")]
+        [NativeName("Type.Name", "const uint8_t *")]
+        [NativeName("Name", "budgetForDeviceCreation")]
+        public byte* BudgetForDeviceCreation;
+
+        [NativeName("Type", "const uint8_t *")]
+        [NativeName("Type.Name", "const uint8_t *")]
+        [NativeName("Name", "budgetForDeviceLoss")]
+        public byte* BudgetForDeviceLoss;
+
+        [NativeName("Type", "WGPUNativeDisplayHandle")]
+        [NativeName("Type.Name", "WGPUNativeDisplayHandle")]
+        [NativeName("Name", "displayHandle")]
+        public NativeDisplayHandle DisplayHandle;
     }
 }

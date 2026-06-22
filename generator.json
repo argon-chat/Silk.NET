@@ -3054,8 +3054,7 @@
             "profileName": "webgpu",
             "sources": [
                 "build/submodules/webgpu-headers/webgpu.h",
-                "build/submodules/wgpu-native/ffi/wgpu.h",
-                "build/submodules/dawn/out/Debug/gen/include/dawn/dawn-webgpu.h"
+                "build/submodules/wgpu-native/ffi/wgpu.h"
             ],
             "mode": "Clang",
             "cacheDir": "build/cache",
@@ -3086,8 +3085,7 @@
                 ],
                 "classes": {
                     "webgpu.h": "[Core]WebGPU",
-                    "wgpu.h": "[WGPU:WebGPU]Wgpu",
-                    "dawn-webgpu.h": "[Dawn:WebGPU]Dawn"
+                    "wgpu.h": "[WGPU:WebGPU]Wgpu"
                 }
             },
             "exclude": [],
@@ -3133,8 +3131,7 @@
             "bakery": {
                 "profileNames": [
                     "webgpu",
-                    "wgpu",
-                    "dawn-webgpu"
+                    "wgpu"
                 ]
             },
             "output": {
@@ -3161,6 +3158,13 @@
                     "WGPUShaderStageFlags": "Silk.NET.WebGPU.ShaderStage",
                     "WGPUTextureUsageFlags": "Silk.NET.WebGPU.TextureUsage",
                     "WGPUInstanceBackendFlags": "Silk.NET.WebGPU.Extensions.WGPU.InstanceBackend",
+                    "WGPUColorWriteMask": "Silk.NET.WebGPU.ColorWriteMask",
+                    "WGPUBufferUsage": "Silk.NET.WebGPU.BufferUsage",
+                    "WGPUMapMode": "Silk.NET.WebGPU.MapMode",
+                    "WGPUShaderStage": "Silk.NET.WebGPU.ShaderStage",
+                    "WGPUTextureUsage": "Silk.NET.WebGPU.TextureUsage",
+                    "WGPUInstanceBackend": "Silk.NET.WebGPU.Extensions.WGPU.InstanceBackend",
+                    "WGPUInstanceFlag": "Silk.NET.WebGPU.Extensions.WGPU.InstanceFlag",
                     "WGPUBool": "Silk.NET.Core.Bool32"
                 },
                 {

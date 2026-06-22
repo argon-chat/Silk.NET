@@ -7,7 +7,10 @@
 
     <ItemGroup>
       <ProjectReference Include="..\..\Silk.NET.WebGPU\Silk.NET.WebGPU.csproj" />
-      <ProjectReference Include="..\Silk.NET.WebGPU.Extensions.Dawn\Silk.NET.WebGPU.Extensions.Dawn.csproj" />
+      <!-- TODO: Dawn extension temporarily disabled during the wgpu-native v29 update.
+           Its generated bindings are still on the old (v25) WebGPU API and do not compile
+           against the v29 core. Re-enable once Dawn is regenerated against v29 dawn headers. -->
+      <!-- <ProjectReference Include="..\Silk.NET.WebGPU.Extensions.Dawn\Silk.NET.WebGPU.Extensions.Dawn.csproj" /> -->
       <ProjectReference Include="..\Silk.NET.WebGPU.Extensions.WGPU\Silk.NET.WebGPU.Extensions.WGPU.csproj" />
     </ItemGroup>
 

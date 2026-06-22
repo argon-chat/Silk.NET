@@ -21,30 +21,52 @@ namespace Silk.NET.WebGPU.Extensions.WGPU
     {
         public NativeLimits
         (
-            uint? maxPushConstantSize = null,
-            uint? maxNonSamplerBindings = null
+            ChainedStruct? chain = null,
+            uint? maxImmediateSize = null,
+            uint? maxNonSamplerBindings = null,
+            uint? maxBindingArrayElementsPerShaderStage = null
         ) : this()
         {
-            if (maxPushConstantSize is not null)
+            if (chain is not null)
             {
-                MaxPushConstantSize = maxPushConstantSize.Value;
+                Chain = chain.Value;
+            }
+
+            if (maxImmediateSize is not null)
+            {
+                MaxImmediateSize = maxImmediateSize.Value;
             }
 
             if (maxNonSamplerBindings is not null)
             {
                 MaxNonSamplerBindings = maxNonSamplerBindings.Value;
             }
+
+            if (maxBindingArrayElementsPerShaderStage is not null)
+            {
+                MaxBindingArrayElementsPerShaderStage = maxBindingArrayElementsPerShaderStage.Value;
+            }
         }
 
 
+        [NativeName("Type", "WGPUChainedStruct")]
+        [NativeName("Type.Name", "WGPUChainedStruct")]
+        [NativeName("Name", "chain")]
+        public ChainedStruct Chain;
+
         [NativeName("Type", "uint32_t")]
         [NativeName("Type.Name", "uint32_t")]
-        [NativeName("Name", "maxPushConstantSize")]
-        public uint MaxPushConstantSize;
+        [NativeName("Name", "maxImmediateSize")]
+        public uint MaxImmediateSize;
 
         [NativeName("Type", "uint32_t")]
         [NativeName("Type.Name", "uint32_t")]
         [NativeName("Name", "maxNonSamplerBindings")]
         public uint MaxNonSamplerBindings;
+
+        [NativeName("Type", "uint32_t")]
+        [NativeName("Type.Name", "uint32_t")]
+        [NativeName("Name", "maxBindingArrayElementsPerShaderStage")]
+        public uint MaxBindingArrayElementsPerShaderStage;
     }
 }
